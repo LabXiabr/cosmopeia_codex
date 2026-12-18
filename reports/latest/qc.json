@@ -1,0 +1,15 @@
+{
+  "documentos": {
+    "ata": 0,
+    "pauta": 1,
+    "resumo": 1
+  },
+  "erros": 0,
+  "estado": "ok",
+  "indice": true,
+  "paginas": 12,
+  "paginas_sem_texto": 0,
+  "pdftotext": true,
+  "piloto": "cit_2024_02",
+  "versao": 1
+}
