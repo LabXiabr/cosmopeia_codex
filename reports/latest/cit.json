@@ -1,0 +1,44 @@
+{
+  "2024": {
+    "ata": 0,
+    "duplicados": 0,
+    "erros": 0,
+    "estado": "revisar",
+    "indices": 13,
+    "indices_mensais_sem_par": 0,
+    "meses": 12,
+    "outros_links": 95,
+    "paginas": 195,
+    "pauta": 12,
+    "resumo": 12,
+    "sem_texto": 0
+  },
+  "2025": {
+    "ata": 0,
+    "duplicados": 0,
+    "erros": 0,
+    "estado": "revisar",
+    "indices": 13,
+    "indices_mensais_sem_par": 0,
+    "meses": 12,
+    "outros_links": 71,
+    "paginas": 230,
+    "pauta": 12,
+    "resumo": 13,
+    "sem_texto": 0
+  },
+  "2026": {
+    "ata": 0,
+    "duplicados": 0,
+    "erros": 0,
+    "estado": "revisar",
+    "indices": 8,
+    "indices_mensais_sem_par": 3,
+    "meses": 7,
+    "outros_links": 15,
+    "paginas": 206,
+    "pauta": 4,
+    "resumo": 10,
+    "sem_texto": 0
+  }
+}
