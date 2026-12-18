@@ -1,0 +1,184 @@
+{
+  "2020": {
+    "documentos": 18,
+    "extraordinaria": {
+      "multiplos": 0,
+      "pares": 0,
+      "sem_pauta": 0,
+      "sem_registro": 0
+    },
+    "ordinaria": {
+      "multiplos": 2,
+      "pares": 5,
+      "sem_pauta": 2,
+      "sem_registro": 2
+    },
+    "qc": {
+      "arquivos_invalidos": 0,
+      "conflito": 2,
+      "erros_coleta": 0,
+      "identificados": 16,
+      "indices_invalidos": 0,
+      "links_apoio": 26,
+      "links_candidato": 0,
+      "links_outro": 2,
+      "sem_identificacao": 0
+    }
+  },
+  "2021": {
+    "documentos": 25,
+    "extraordinaria": {
+      "multiplos": 0,
+      "pares": 0,
+      "sem_pauta": 0,
+      "sem_registro": 0
+    },
+    "ordinaria": {
+      "multiplos": 0,
+      "pares": 11,
+      "sem_pauta": 0,
+      "sem_registro": 1
+    },
+    "qc": {
+      "arquivos_invalidos": 0,
+      "conflito": 1,
+      "erros_coleta": 0,
+      "identificados": 23,
+      "indices_invalidos": 0,
+      "links_apoio": 66,
+      "links_candidato": 0,
+      "links_outro": 4,
+      "sem_identificacao": 1
+    }
+  },
+  "2022": {
+    "documentos": 25,
+    "extraordinaria": {
+      "multiplos": 0,
+      "pares": 0,
+      "sem_pauta": 0,
+      "sem_registro": 0
+    },
+    "ordinaria": {
+      "multiplos": 1,
+      "pares": 12,
+      "sem_pauta": 0,
+      "sem_registro": 0
+    },
+    "qc": {
+      "arquivos_invalidos": 0,
+      "conflito": 0,
+      "erros_coleta": 0,
+      "identificados": 25,
+      "indices_invalidos": 0,
+      "links_apoio": 33,
+      "links_candidato": 0,
+      "links_outro": 1,
+      "sem_identificacao": 0
+    }
+  },
+  "2023": {
+    "documentos": 24,
+    "extraordinaria": {
+      "multiplos": 0,
+      "pares": 0,
+      "sem_pauta": 0,
+      "sem_registro": 0
+    },
+    "ordinaria": {
+      "multiplos": 0,
+      "pares": 12,
+      "sem_pauta": 0,
+      "sem_registro": 0
+    },
+    "qc": {
+      "arquivos_invalidos": 0,
+      "conflito": 0,
+      "erros_coleta": 0,
+      "identificados": 24,
+      "indices_invalidos": 0,
+      "links_apoio": 1,
+      "links_candidato": 0,
+      "links_outro": 55,
+      "sem_identificacao": 0
+    }
+  },
+  "2024": {
+    "documentos": 24,
+    "extraordinaria": {
+      "multiplos": 0,
+      "pares": 0,
+      "sem_pauta": 0,
+      "sem_registro": 0
+    },
+    "ordinaria": {
+      "multiplos": 0,
+      "pares": 12,
+      "sem_pauta": 0,
+      "sem_registro": 0
+    },
+    "qc": {
+      "arquivos_invalidos": 0,
+      "conflito": 0,
+      "erros_coleta": 0,
+      "identificados": 24,
+      "indices_invalidos": 0,
+      "links_apoio": 42,
+      "links_candidato": 0,
+      "links_outro": 53,
+      "sem_identificacao": 0
+    }
+  },
+  "2025": {
+    "documentos": 25,
+    "extraordinaria": {
+      "multiplos": 0,
+      "pares": 1,
+      "sem_pauta": 0,
+      "sem_registro": 0
+    },
+    "ordinaria": {
+      "multiplos": 0,
+      "pares": 11,
+      "sem_pauta": 1,
+      "sem_registro": 0
+    },
+    "qc": {
+      "arquivos_invalidos": 0,
+      "conflito": 0,
+      "erros_coleta": 0,
+      "identificados": 25,
+      "indices_invalidos": 0,
+      "links_apoio": 42,
+      "links_candidato": 0,
+      "links_outro": 29,
+      "sem_identificacao": 0
+    }
+  },
+  "2026": {
+    "documentos": 14,
+    "extraordinaria": {
+      "multiplos": 0,
+      "pares": 0,
+      "sem_pauta": 3,
+      "sem_registro": 0
+    },
+    "ordinaria": {
+      "multiplos": 0,
+      "pares": 4,
+      "sem_pauta": 3,
+      "sem_registro": 0
+    },
+    "qc": {
+      "arquivos_invalidos": 0,
+      "conflito": 0,
+      "erros_coleta": 0,
+      "identificados": 14,
+      "indices_invalidos": 0,
+      "links_apoio": 6,
+      "links_candidato": 0,
+      "links_outro": 9,
+      "sem_identificacao": 0
+    }
+  }
+}
