@@ -145,6 +145,20 @@ def year_run(home, year, refresh=False):
     return qc
 
 
+def previous(home):
+    result = {}
+    for folder in (home / "runs").glob("[0-9][0-9][0-9][0-9]"):
+        completed = sorted(folder.glob("*/qc.json"))
+        if completed:
+            data = json.loads(completed[-1].read_bytes())
+            fields = ("indices", "meses", "pauta", "resumo", "ata", "erros", "sem_texto",
+                      "paginas", "duplicados", "outros_links", "indices_mensais_sem_par")
+            row = {k: int(data[k]) for k in fields}
+            row["estado"] = "coletado" if data["estado"] == "coletado" else "revisar"
+            result[int(folder.name)] = row
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("anos", nargs="+", type=int, choices=range(2000, max(2026, datetime.now().year)+1))
@@ -160,13 +174,13 @@ def main():
     home.mkdir(exist_ok=True)
     with (home / "execucao.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        report = {}
+        report = previous(home)
         for year in sorted(set(args.anos), reverse=True):
             print("Consultando CIT", year, flush=True)
             report[year] = year_run(home, year, args.atualizar)
             print(report[year], flush=True)
             save(ROOT / "reports/latest/cit.json", report)
-        return 2 if any(x["estado"] == "revisar" for x in report.values()) else 0
+        return 2 if any(report[y]["estado"] == "revisar" for y in args.anos) else 0
 
 
 if __name__ == "__main__":

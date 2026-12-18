@@ -45,7 +45,7 @@ cat reports/latest/cit.json
 
 A coleta consulta os índices anuais e mensais oficiais com intervalo mínimo de um segundo, em ordem decrescente de ano. Cada PDF concluído deixa um checkpoint. Repita o mesmo comando para retomar. A verificação de SHA-256 local evita repetir downloads concluídos. Use --atualizar para conferir republicações nas mesmas URLs. O piloto anterior é independente.
 
-Sob CODEX_DATA/cit ficam raw, bronze, checkpoint e runs. Cada execução preserva seu manifesto local por ano. O resumo reports/latest/cit.json contém só os anos solicitados já processados nesta execução e é regravado ao fechar cada ano. Contagens de documentos são por hash distinto dentro do ano de catálogo. O mês do índice pode diferir da data efetiva da reunião.
+Sob CODEX_DATA/cit ficam raw, bronze, checkpoint e runs. Cada execução preserva seu manifesto local por ano. O resumo reports/latest/cit.json contém a última coleta concluída de cada ano disponível na raiz local e é regravado ao fechar cada ano. Contagens de documentos são por hash distinto dentro do ano de catálogo. O mês do índice pode diferir da data efetiva da reunião.
 
 O estado revisar (saída 2) indica erro, página sem texto, links não classificados ou cobertura que precisa de conferência. Examine o manifesto local. Os links são selecionados pelos nomes nas URLs, sem varrer paginação ou formatos legados arbitrários. A ausência de um par mensal pode refletir o próprio calendário da CIT. O estado coletado não comprova completude, pactuação ou publicação. A pasta pública permanece intocada.
 
@@ -57,3 +57,11 @@ git diff --cached -- reports/latest/cit.json
 git commit -m "Registra cobertura histórica da CIT" -- reports/latest/cit.json
 git push
 ```
+
+## Conferência por reunião
+
+Com a mesma variável CODEX_DATA, execute python3 -m scripts.cit_qc após a coleta. A rotina trabalha offline sobre o último manifesto anual concluído. O arquivo reconciliacao.json ao lado do manifesto contém URLs, evidências de identificação e hashes dos documentos. Apenas reports/latest/cit_reunioes.json pode seguir para o Git com os agregados dessa etapa.
+
+Chave provisória de agrupamento por ano do índice, natureza ordinária ou extraordinária e número da reunião. O algoritmo compara título, URL e os primeiros 450 caracteres da primeira página. Identificações divergentes ou ausentes ficam fora dos pares. Pares representam pauta e pelo menos um resumo ou ata. Sem registro significa que o conjunto identificado não contém resumo nem ata para a pauta. Múltiplos conta reuniões com mais de um documento distinto da mesma espécie. A conferência não prova que os documentos foram publicados em uma data específica ou que houve pactuação.
+
+Os links anteriormente sem classificação recebem rótulos preliminares de apoio, candidato a documento ou outro. A análise não baixa novos arquivos. A ausência de documentos no recorte depende da cobertura dos índices, da classificação e da extração. Verifique o manifesto antes de concluir ausência de publicação.

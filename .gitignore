@@ -22,3 +22,4 @@ __pycache__/
 /reports/latest/*
 !/reports/latest/qc.json
 !/reports/latest/cit.json
+!/reports/latest/cit_reunioes.json

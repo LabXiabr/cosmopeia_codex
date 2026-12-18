@@ -39,3 +39,10 @@ class Historical(TestCase):
             qc = cit.year_run(Path(tmp), 2024)
             self.assertEqual(qc["estado"], "revisar")
             self.assertNotIn("local", str(qc))
+
+    def test_aggregate(self):
+        with TemporaryDirectory() as tmp, patch.object(cit, "retrieve", return_value=b"<html>"):
+            home = Path(tmp)
+            cit.year_run(home, 2024)
+            cit.year_run(home, 2023)
+            self.assertEqual(sorted(cit.previous(home)), [2023, 2024])
