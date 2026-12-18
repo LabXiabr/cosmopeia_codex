@@ -32,3 +32,28 @@ git push -u origin main
 ```
 
 Se o relatório estiver idêntico, não é necessário novo commit. O repositório não publica automaticamente documentos ou dados em servidor. Veja o [contrato inicial](docs/contrato.md).
+
+## Coleta histórica da CIT
+
+Execute a partir da raiz do clone. Defina CODEX_DATA como o caminho absoluto de um diretório de processamento existente, fora da publicação web e do Git. Mantenha a pasta pública separada. Use Python 3.9+ em Linux com pdftotext.
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m scripts.cit 2024 2025 2026
+cat reports/latest/cit.json
+```
+
+A coleta consulta os índices anuais e mensais oficiais com intervalo mínimo de um segundo, em ordem decrescente de ano. Cada PDF concluído deixa um checkpoint. Repita o mesmo comando para retomar. A verificação de SHA-256 local evita repetir downloads concluídos. Use --atualizar para conferir republicações nas mesmas URLs. O piloto anterior é independente.
+
+Sob CODEX_DATA/cit ficam raw, bronze, checkpoint e runs. Cada execução preserva seu manifesto local por ano. O resumo reports/latest/cit.json contém só os anos solicitados já processados nesta execução e é regravado ao fechar cada ano. Contagens de documentos são por hash distinto dentro do ano de catálogo. O mês do índice pode diferir da data efetiva da reunião.
+
+O estado revisar (saída 2) indica erro, página sem texto, links não classificados ou cobertura que precisa de conferência. Examine o manifesto local. Os links são selecionados pelos nomes nas URLs, sem varrer paginação ou formatos legados arbitrários. A ausência de um par mensal pode refletir o próprio calendário da CIT. O estado coletado não comprova completude, pactuação ou publicação. A pasta pública permanece intocada.
+
+Após revisão, envie somente o QC agregado.
+
+```bash
+git add -- reports/latest/cit.json
+git diff --cached -- reports/latest/cit.json
+git commit -m "Registra cobertura histórica da CIT" -- reports/latest/cit.json
+git push
+```
